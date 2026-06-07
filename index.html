@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей Сачини ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Общие стили для экранов */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Подарочек */
+        .gift-box {
+            font-size: 6rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+            animation: bounce 2s infinite;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.2);
+        }
+
+        .gift-label {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            margin-top: 15px;
+            font-weight: bold;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #ff4d6d;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 10px;
+        }
+
+        /* Стили для фотографий */
+        .girl-photo {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 15px;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            margin: 15px auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Сетка для нескольких фото в признании */
+        .photo-grid {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .photo-grid .girl-photo {
+            max-width: 45%;
+            margin: 0;
+        }
+
+        /* Кнопки управления */
+        .btn-main {
+            display: inline-block;
+            padding: 12px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #ff4d6d;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .btn-main:hover {
+            background-color: #ff758f;
+            transform: translateY(-2px);
+        }
+
+        /* Викторина */
+        .quiz-title {
+            font-size: 1.8rem;
+            color: #ff4d6d;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .answers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            background-color: #fff;
+            color: #ff4d6d;
+            border: 2px solid #ffb3c6;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .answer-btn:hover {
+            background-color: #ffe5ec;
+            border-color: #ff4d6d;
+        }
+
+        /* Анимации */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 40%, 80%, 100% { transform: scale(1); }
+            20%, 60% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- ЭКРАН 1: Подарочек -->
+        <div id="screenGift" class="screen active">
+            <button class="gift-box" onclick="showScreen('screenHello')">🎁</button>
+            <span class="gift-label">Нажми на подарочек</span>
+        </div>
+
+        <!-- ЭКРАН 2: Приветствие -->
+        <div id="screenHello" class="screen">
+            <div class="heart">❤️</div>
+            <h1>Я тебя люблю, Сачинка</h1>
+            <img src="foto1.jpg" alt="Сачинка" class="girl-photo">
+            <button class="btn-main" onclick="showScreen('screenQuiz1')">Начать</button>
+        </div>
+
+        <!-- ЭКРАН 3: ВОПРОС 1 -->
+        <div id="screenQuiz1" class="screen">
+            <div class="quiz-title">Сколько мы вместе?</div>
+            <div class="answers-container">
+                <button class="answer-btn" onclick="showScreen('screenQ1_Wrong')">1 день</button>
+                <button class="answer-btn" onclick="showScreen('screenQ1_Correct')">Неделя</button>
+                <button class="answer-btn" onclick="showScreen('screenQ1_Wrong')">Месяц</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 4: Вопрос 1 (НЕПРАВИЛЬНО) -->
+        <div id="screenQ1_Wrong" class="screen">
+            <div class="heart">❤️</div>
+            <h1 style="font-size: 2.2rem; color: #ff4d6d;">Хоть ты и ошиблась, я тебя всё равно люблю</h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz1')">Попробовать еще раз ↩️</button>
+        </div>
+
+        <!-- ЭКРАН 5: Вопрос 1 (ПРАВИЛЬНО) -->
+        <div id="screenQ1_Correct" class="screen">
+            <div class="heart">💖</div>
+            <h1 style="font-size: 2.2rem; color: #d90429;">Я тебя очень сильно люблю котик мой ❤️</h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz2')">Дальше 👉</button>
+        </div>
+
+        <!-- ЭКРАН 6: ВОПРОС 2 -->
+        <div id="screenQuiz2" class="screen">
+            <div class="quiz-title">что ты любишь сильнее?</div>
+            <div class="answers-container">
+                <button class="answer-btn" onclick="showScreen('screenQ2_Flowers')">мята</button>
+                <button class="answer-btn" onclick="showScreen('screenQ2_Wrong')">арбуз</button>
+                <button class="answer-btn" onclick="showScreen('screenQ2_Wrong')">яблоко</button>
+            </div>
+        </div>
+
+        <!-- НОВЫЙ ЭКРАН ПОДАРКА: мята -->
+        <div id="screenQ2_Flowers" class="screen">
+            <div class="heart">🌸</div>
+            <h1 style="font-size: 2.5rem; color: #d90429; margin-bottom: 10px;">это тебе сачина</h1>
+            <img src="peonies.jpg" alt=" любимая мята для сачини " class="girl-photo">
+            <button class="btn-main" onclick="showScreen('screenQ2_Correct')">Принять мяту 🥰</button>
+        </div>
+
+        <!-- ЭКРАН 7: Вопрос 2 (ПРАВИЛЬНО) -->
+        <div id="screenQ2_Correct" class="screen">
+            <div class="heart">💐</div>
+            <h1 style="font-size: 2.5rem; color: #d90429;">Я помню 🥰</h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz3')">Дальше 👉</button>
+        </div>
+
+        <!-- ЭКРАН 8: Вопрос 2 (НЕПРАВИЛЬНО) -->
+        <div id="screenQ2_Wrong" class="screen">
+            <div class="heart">🤭</div>
+            <h1 style="font-size: 2.2rem; color: #ff4d6d;">Не переживай я помню что мята</h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz2')">Попробовать еще раз ↩️</button>
+        </div>
+
+        <!-- ЭКРАН 9: ВОПРОС 3 -->
+        <div id="screenQuiz3" class="screen">
+            <div class="quiz-title">Что мне важнее?</div>
+            <div class="answers-container">
+                <button class="answer-btn" onclick="showScreen('screenQ3_Correct')">Ты</button>
+                <button class="answer-btn" onclick="showWrongQ3('работа')">Работа</button>
+                <button class="answer-btn" onclick="showWrongQ3('игры')">Игры</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 10: Вопрос 3 (НЕПРАВИЛЬНО) -->
+        <div id="screenQ3_Wrong" class="screen">
+            <div class="heart">🥺</div>
+            <h1 id="wrongQ3Text" style="font-size: 2.2rem; color: #ff4d6d; line-height: 1.3;"></h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz3')">Попробовать еще раз ↩️</button>
+        </div>
+
+        <!-- ЭКРАН 11: Вопрос 3 (ПРАВИЛЬНО) -->
+        <div id="screenQ3_Correct" class="screen">
+            <div class="heart">💝</div>
+            <h1 style="font-size: 2.5rem; color: #d90429;">Конечно же ты</h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz4')">Дальше 👉</button>
+        </div>
+
+        <!-- ЭКРАН 12: ВОПРОС 4 -->
+        <div id="screenQuiz4" class="screen">
+            <div class="quiz-title">Что мне нравится в тебе больше всего?</div>
+            <div class="answers-container">
+                <button class="answer-btn" onclick="showScreen('screenQ4_Correct')">Всё</button>
+                <button class="answer-btn" onclick="showWrongQ4('характер')">Характер</button>
+                <button class="answer-btn" onclick="showWrongQ4('внешность')">Внешность</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 13: Вопрос 4 (НЕПРАВИЛЬНО) -->
+        <div id="screenQ4_Wrong" class="screen">
+            <div class="heart">❤️</div>
+            <h1 id="wrongQ4Text" style="font-size: 2.2rem; color: #ff4d6d; line-height: 1.4; padding: 0 10px;"></h1>
+            <button class="btn-main" onclick="showScreen('screenQuiz4')">Попробовать еще раз ↩️</button>
+        </div>
+
+        <!-- ЭКРАН 14: Вопрос 4 (ПРАВИЛЬНО) -->
+        <div id="screenQ4_Correct" class="screen">
+            <div class="heart">✨👑✨</div>
+            <h1 style="font-size: 2.2rem; color: #d90429; line-height: 1.3;">я тебя люблю всю ты у меня самая красивая и милая</h1>
+            <button class="btn-main" onclick="showScreen('screenApology')">Дальше 👉</button>
+        </div>
+
+        <!-- ЭКРАН 15: Извинения и признание (С ФОТОГРАФИЯМИ) -->
+        <div id="screenApology" class="screen">
+            <div class="heart" style="font-size: 4.5rem;">❤️</div>
+            <h1 style="font-size: 2.1rem; color: #d90429; line-height: 1.4; font-weight: bold; padding: 0 5px;">
+                Сачинка извини меня за все я тебя чесно люблю сильнее всех и всего ты у меня самая красива во всем мире
+            </h1>
+            <!-- Две фотографии Анечки рядом -->
+            <div class="photo-grid">
+                <img src="foto2.jpg" alt="Любимая Сачина" class="girl-photo">
+                <img src="foto4.jpg" alt="Моя принцесса" class="girl-photo">
+            </div>
+            <button class="btn-main" onclick="showScreen('screenFinal')">тут самое интересное 🎁</button>
+        </div>
+
+        <!-- ЭКРАН 16: ФИНАЛ (С НОВЫМ ПРОТЯГАТЕЛЬНЫМ ТЕКСТОМ) -->
+        <div id="screenFinal" class="screen">
+            <div class="heart" style="font-size: 5rem;">👼</div>
+            <h1 style="font-size: 2.8rem; line-height: 1.3;">Ты моё всё!</h1>
+            <img src="foto3.jpg" alt="Самая лучшая" class="girl-photo">
+            <p style="color: #ff4d6d; font-size: 1.4rem; font-weight: bold; margin-top: 15px; line-height: 1.4; padding: 0 10px;">
+                Спасибо, что ты есть у меня! Ты самая лучшая девочка в мире 🥰 <br><br>
+                Я люблю тебя сильнее всех и всего на этом свете! Ты пришла ко мне как ангел с небес 🤍
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function showWrongQ3(choice) {
+            const textElement = document.getElementById('wrongQ3Text');
+            textElement.innerText = "как ты могла подумать что мне важнее " + choice;
+            showScreen('screenQ3_Wrong');
+        }
+
+        function showWrongQ4(type) {
+            const textElement = document.getElementById('wrongQ4Text');
+            if (type === 'внешность') {
+                textElement.innerText = "ты самая красивая в етом мире я тебя люблю но ответ не правильный";
+            } else if (type === 'характер') {
+                textElement.innerText = "ты у меня самая милая и добрая и я тебя очень люблю но ответ не тот:(";
+            }
+            showScreen('screenQ4_Wrong');
+        }
+
+        function showScreen(screenId) {
+            const activeScreen = document.querySelector('.screen.active');
+            if (activeScreen) {
+                activeScreen.classList.remove('active');
+                setTimeout(() => {
+                    activeScreen.style.display = 'none';
+                    
+                    const nextScreen = document.getElementById(screenId);
+                    nextScreen.style.display = 'block';
+                    setTimeout(() => {
+                        nextScreen.classList.add('active');
+                    }, 50);
+                }, 400);
+            } else {
+                const nextScreen = document.getElementById(screenId);
+                nextScreen.style.display = 'block';
+                nextScreen.classList.add('active');
+            }
+        }
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('screenGift').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
